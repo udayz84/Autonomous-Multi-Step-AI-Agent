@@ -10,9 +10,9 @@
       "- We run TS directly in dev using tsx (fast, zero-config ESM support).",
       "- We compile to dist for production-like runs and clean interview demos."
     ],
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js"
+    "dev": "node init && tsx watch src/server.ts",
+    "build": "node init && tsc -p tsconfig.json",
+    "start": "node init && node dist/server.js"
   },
   "keywords": [],
   "author": "",

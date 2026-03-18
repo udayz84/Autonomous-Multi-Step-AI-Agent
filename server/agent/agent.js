@@ -42,16 +42,6 @@ export async function runAgent(rawTask, emitStatus = () => {}) {
   for (const item of plan) {
     const { step } = item;
 
-    // Emit "running" before execution so the UI can show progress immediately.
-    const startedUpdate = {
-      step,
-      status: "running",
-      result: { action: item.action, params: item.params },
-      timestamp: new Date().toISOString(),
-    };
-    emitStatus(startedUpdate);
-    log.push(startedUpdate);
-
     try {
       const result = await withRetries(
         () => executeStep(item),
@@ -59,6 +49,23 @@ export async function runAgent(rawTask, emitStatus = () => {}) {
           // Retry up to 2 times means: total attempts = 1 (original) + 2 retries = 3 attempts
           maxRetries: MAX_RETRIES,
           delayMs: RETRY_DELAY_MS,
+        },
+        (attempt) => {
+          // Emit "running" on every attempt (1st attempt + each retry).
+          // This lets the UI compute retries accurately without guessing.
+          const runningUpdate = {
+            step,
+            status: "running",
+            result: {
+              action: item.action,
+              params: item.params,
+              attempt,
+              maxRetries: MAX_RETRIES,
+            },
+            timestamp: new Date().toISOString(),
+          };
+          emitStatus(runningUpdate);
+          log.push(runningUpdate);
         },
       );
 
@@ -194,11 +201,12 @@ async function executeStep(stepItem) {
 
   For a beginner project, fixed delay is easier to understand and still proves retry logic works.
 */
-async function withRetries(fn, { maxRetries, delayMs }) {
+async function withRetries(fn, { maxRetries, delayMs }, onAttempt) {
   let attempt = 0;
   while (true) {
     try {
       attempt++;
+      if (typeof onAttempt === "function") onAttempt(attempt);
       return await fn();
     } catch (err) {
       if (attempt > 1 + maxRetries) throw err;

@@ -1,0 +1,141 @@
+/* App layout + shared surfaces (no inline styles) */
+
+.appShell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(99, 102, 241, 0.16), transparent 55%),
+    radial-gradient(900px 650px at 90% 0%, rgba(168, 85, 247, 0.14), transparent 50%),
+    radial-gradient(900px 650px at 70% 90%, rgba(34, 197, 94, 0.10), transparent 55%),
+    var(--app-bg);
+}
+
+.appContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: color-mix(in oklab, var(--app-bg) 72%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.appHeader__inner {
+  padding: 18px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.appBrand__title {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.appBrand__subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.appHeader__meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--panel) 85%, transparent);
+}
+
+.appMain {
+  padding: 18px 0 34px;
+}
+
+.appGrid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.appGrid--belowAbout {
+  margin-top: 16px;
+}
+
+.surfaceCard {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.surfaceCard--padded {
+  padding: 4px;
+}
+
+.about {
+  background:
+    radial-gradient(800px 240px at 0% 0%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 55%),
+    radial-gradient(800px 240px at 100% 0%, color-mix(in oklab, var(--primary-2) 14%, transparent), transparent 55%),
+    var(--panel);
+}
+
+.about__inner {
+  padding: 16px 18px;
+}
+
+.about__title {
+  font-weight: 900;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+}
+
+.about__subtitle {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.about__list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+}
+
+@media (max-width: 980px) {
+  .appContainer {
+    padding: 0 16px;
+  }
+
+  .appHeader__inner {
+    padding: 16px 0 12px;
+    align-items: flex-start;
+  }
+
+  .appGrid {
+    grid-template-columns: 1fr;
+  }
+}

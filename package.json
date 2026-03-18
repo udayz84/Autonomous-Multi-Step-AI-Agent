@@ -3,8 +3,8 @@
   "private": true,
   "workspaces": [
     "packages/*",
-    "backend",
-    "frontend/vite-project"
+    "server",
+    "client"
   ],
   "//": [
     "ARCHITECTURE NOTE:",
@@ -20,9 +20,9 @@
       "one command to install, one to run each app."
     ],
     "install:all": "npm install",
-    "dev:backend": "npm --workspace backend run dev",
-    "dev:frontend": "npm --workspace frontend/vite-project run dev",
-    "build": "npm --workspace packages/shared run build && npm --workspace backend run build && npm --workspace frontend/vite-project run build"
+    "dev:backend": "node init && npm --workspace server run dev",
+    "dev:backend:demo": "node init && node server/index.js",
+    "dev:frontend": "node init && npm --workspace client run dev",
+    "build": "node init && npm --workspace packages/shared run build && npm --workspace server run build && npm --workspace client run build"
   }
 }
-
