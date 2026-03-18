@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "//": [
+    "ARCHITECTURE NOTE:",
+    "- Shared emits JS + d.ts because it is imported by both Node and Vite.",
+    "- We keep it dependency-free to stay portable and easy to reason about."
+  ],
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "emitDeclarationOnly": false,
+    "moduleResolution": "Bundler"
+  },
+  "include": ["src"]
+}
+

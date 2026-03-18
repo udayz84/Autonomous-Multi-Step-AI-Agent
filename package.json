@@ -1,0 +1,28 @@
+{
+  "name": "autonomous-multi-step-agent",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend/vite-project"
+  ],
+  "//": [
+    "ARCHITECTURE NOTE:",
+    "- This repo is a monorepo because your project has 3 clearly separated concerns:",
+    "  1) a backend (Express) that runs the agent + streams progress,",
+    "  2) a frontend (React) that visualizes progress in real-time,",
+    "  3) shared TypeScript types/contracts used by both sides.",
+    "- Workspaces keep dependencies isolated per package but still let you share code cleanly."
+  ],
+  "scripts": {
+    "//": [
+      "We keep scripts at the root to make demoing in interviews easy:",
+      "one command to install, one to run each app."
+    ],
+    "install:all": "npm install",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend/vite-project run dev",
+    "build": "npm --workspace packages/shared run build && npm --workspace backend run build && npm --workspace frontend/vite-project run build"
+  }
+}
+

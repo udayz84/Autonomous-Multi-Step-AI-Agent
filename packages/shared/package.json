@@ -1,0 +1,26 @@
+{
+  "name": "@agent/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "//": [
+    "ARCHITECTURE NOTE:",
+    "- Shared is its own package so both backend and frontend import contracts from one place.",
+    "- This avoids the common student-project pitfall where the UI and API silently diverge."
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
+

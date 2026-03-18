@@ -1,0 +1,21 @@
+{
+  "//": [
+    "ARCHITECTURE NOTE:",
+    "- A base TS config enforces consistent compiler behavior across packages.",
+    "- It avoids subtle frontend/backend type differences during interviews and demos.",
+    "- Individual packages extend this and can override only what they need."
+  ],
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "useDefineForClassFields": true
+  }
+}
+
